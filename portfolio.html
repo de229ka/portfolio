@@ -1,0 +1,1083 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devika K V </title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <!-- Lottie Files for animations -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid #6366f1;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink-caret {
+            from, to {
+                border-color: transparent;
+            }
+
+            50% {
+                border-color: #6366f1;
+            }
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+            .fade-in-up.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+
+            .skill-card:hover {
+                transform: translateY(-10px) scale(1.05);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+
+        .project-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+            .project-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+
+                .project-card:hover .project-overlay {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+        .project-overlay {
+            opacity: 0;
+            transform: translateY(100%);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle {
+            transition: all 0.3s ease;
+        }
+
+        .dark {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+            .dark .bg-white {
+                background-color: #2a2a2a;
+            }
+
+            .dark .text-gray-900 {
+                color: #ffffff;
+            }
+
+            .dark .text-gray-600 {
+                color: #a0a0a0;
+            }
+
+            .dark .border-gray-200 {
+                border-color: #404040;
+            }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        .navbar-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .dark .navbar-blur {
+            background: rgba(26, 26, 26, 0.9);
+        }
+
+        .progress-bar {
+            width: 0%;
+            transition: width 2s ease-in-out;
+        }
+
+            .progress-bar.animate {
+                width: var(--progress);
+            }
+
+        /* New Animation Styles */
+        .tech-icon {
+            position: absolute;
+            opacity: 0.7;
+            animation: float-tech 15s ease-in-out infinite;
+            z-index: 2;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        @keyframes float-tech {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(20px, -20px) rotate(5deg);
+            }
+
+            50% {
+                transform: translate(-20px, 10px) rotate(-5deg);
+            }
+
+            75% {
+                transform: translate(10px, -10px) rotate(3deg);
+            }
+        }
+
+        .animated-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: grid-move 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes grid-move {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 40px 40px;
+            }
+        }
+
+        .code-bracket {
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .project-image {
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .animate-bounce {
+            animation: bounce 2s infinite;
+        }
+
+        .wave-hand {
+            animation: wave 2s linear infinite;
+            transform-origin: 70% 70%;
+            display: inline-block;
+        }
+
+        @keyframes wave {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            10% {
+                transform: rotate(14deg);
+            }
+
+            20% {
+                transform: rotate(-8deg);
+            }
+
+            30% {
+                transform: rotate(14deg);
+            }
+
+            40% {
+                transform: rotate(-4deg);
+            }
+
+            50% {
+                transform: rotate(10deg);
+            }
+
+            60% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body class="font-poppins">
+    <nav class="fixed top-0 left-0 right-0 z-50 navbar-blur border-b border-gray-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-primary tracking-wide">Devika</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-primary transition-colors duration-300">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary transition-colors duration-300">About</a>
+                    <a href="#skills" class="text-gray-700 hover:text-primary transition-colors duration-300">Skills</a>
+                    <a href="#projects" class="text-gray-700 hover:text-primary transition-colors duration-300">Projects</a>
+                    <a href="#certificate" class="text-gray-700 hover:text-primary transition-colors duration-300">Certification</a>
+
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors duration-300">Contact</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-toggle" class="p-2 rounded-md text-gray-700 hover:text-primary">
+                        <div class="w-6 h-6 flex items-center justify-center">
+                            <i class="ri-menu-line"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700 hover:text-primary">Home</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-primary">About</a>
+                <a href="#skills" class="block px-3 py-2 text-gray-700 hover:text-primary">Skills</a>
+                <a href="#projects" class="block px-3 py-2 text-gray-700 hover:text-primary">Projects</a>
+                <a href="#certificate" class="block px-3 py-2 text-gray-700 hover:text-primary">Certification</a>
+
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-primary">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative min-h-screen flex items-center justify-center gradient-bg overflow-hidden">
+        <div class="animated-grid"></div>
+        <div class="particles"></div>
+
+        <!-- Floating Tech Icons -->
+        <img src="https://cdn-icons-png.flaticon.com/512/6132/6132222.png" class="tech-icon" style="width: 60px; top: 20%; left: 10%; animation-delay: 0s;">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" class="tech-icon" style="width: 50px; top: 30%; right: 15%; animation-delay: 2s;">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" class="tech-icon" style="width: 70px; bottom: 25%; left: 20%; animation-delay: 4s;">
+        <img src="https://cdn-icons-png.flaticon.com/512/6132/6132221.png" class="tech-icon" style="width: 45px; bottom: 15%; right: 10%; animation-delay: 6s;">
+        <img src="https://cdn-icons-png.flaticon.com/512/6132/6132220.png" class="tech-icon" style="width: 55px; top: 15%; right: 25%; animation-delay: 8s;">
+
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 typing-animation">Devika K V</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90 flex items-center justify-center gap-2">
+                <span class="code-bracket inline-block"><i class="ri-braces-line text-primary text-3xl"></i></span>
+                .NET Developer | Full-Stack Enthusiast
+                <span class="code-bracket inline-block"><i class="ri-braces-line text-primary text-3xl"></i></span>
+            </p>
+            <div class="mb-12 fade-in-up">
+                <p class="text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
+                    "Driven by code, fueled by curiosity, and committed to building solutions that make an impact."
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in-up">
+                <a href="#projects" class="bg-white text-primary px-8 py-3 !rounded-button font-semibold hover:bg-opacity-90 transition-all duration-300 whitespace-nowrap flex items-center gap-2">
+                    <i class="ri-code-box-line"></i> View Projects
+                </a>
+                <a href="devikaCv.pdf" download class="border-2 border-white text-white px-8 py-3 !rounded-button font-semibold hover:bg-white hover:text-primary transition-all duration-300 whitespace-nowrap flex items-center gap-2">
+                    <i class="ri-download-line"></i> Download Resume
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center animate-bounce">
+            <a href="#about" class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center border-2 border-white border-opacity-30 hover:bg-opacity-30 transition-all">
+                <i class="ri-arrow-down-line text-white"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 fade-in-up">About Me</h2>
+                <div class="w-24 h-1 bg-primary mx-auto fade-in-up"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in-up">
+                    <div class="bg-gradient-to-br from-primary to-secondary p-1 rounded-2xl max-w-md mx-auto">
+                        <div class="bg-white rounded-2xl p-8 text-center relative overflow-hidden">
+                            <div class="absolute -top-20 -right-20 w-40 h-40 bg-primary/10 rounded-full"></div>
+                            <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-secondary/10 rounded-full"></div>
+
+                            <!-- Animated Developer Illustration -->
+                            <!--<div class="relative z-10">
+        <lottie-player src="https://assets5.lottiefiles.com/packages/lf20_iv4dsx3q.json" background="transparent" speed="1" style="width: 200px; height: 200px; margin: 0 auto;" loop autoplay></lottie-player>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Devika K V</h3>
+        <p class="text-primary font-medium">.NET Developer</p>
+    </div>-->
+                            <div class="flex flex-col items-center text-center relative z-10">
+                                <img src="dev.jpg" alt="Devika K V" class="w-40 h-40 object-cover rounded-full shadow-lg mb-4">
+                                <h3 class="text-xl font-semibold text-gray-900 mb-2">Devika K V</h3>
+                                <p class="text-primary font-medium">.NET Developer</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in-up">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-6">Professional Summary</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Passionate .NET developer with expertise in full-stack development using modern technologies.
+                        Currently pursuing MCA with a focus on cutting-edge security solutions and innovative web applications.
+                        Experienced in building scalable applications using ASP.NET MVC/Core, SQL Server, and modern frontend frameworks.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button id="view-details" class="bg-primary text-white px-6 py-2 !rounded-button hover:bg-primary/90 transition-all duration-300 transform hover:scale-105 whitespace-nowrap flex items-center gap-2">
+                            <i class="ri-graduation-cap-line"></i> Academic Details
+                        </button>
+                        <a href="#skills" class="border-2 border-primary text-primary px-6 py-2 !rounded-button hover:bg-primary hover:text-white transition-all duration-300 transform hover:scale-105 whitespace-nowrap flex items-center gap-2">
+                            <i class="ri-star-line"></i> My Skills
+                        </a>
+                    </div>
+
+                    <div id="details-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+                        <div class="bg-white rounded-xl p-8 max-w-lg w-full mx-4 md:mx-auto md:max-w-2xl">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-2xl font-semibold text-gray-900">Academic & Professional Details</h3>
+                                <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                                    <div class="w-6 h-6 flex items-center justify-center">
+                                        <i class="ri-close-line text-xl"></i>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="space-y-6">
+                                <div class="border-l-4 border-primary pl-6">
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Current Status</h4>
+                                    <p class="text-gray-600 mb-4">Working as Junior Software Developer at DCinfotec Solutions, specializing in .NET development and web applications.</p>
+                                </div>
+                                <div class="border-l-4 border-primary pl-6">
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Master of Computer Applications (MCA)</h4>
+                                    <p class="text-gray-600 mb-1">University of Calicut | 2023 - 2025</p>
+                                    <p class="text-sm text-gray-500">Research Paper: "Zero Trust Security Architecture Implementation"</p>
+                                </div>
+                                <div class="border-l-4 border-secondary pl-6">
+                                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Bachelor of Computer Applications (BCA)</h4>
+                                    <p class="text-gray-600">University of Calicut | 2017 - 2020</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 fade-in-up">Skills & Technologies</h2>
+                <div class="w-24 h-1 bg-primary mx-auto fade-in-up"></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <div class="skill-card bg-white p-6 rounded-xl shadow-md text-center fade-in-up">
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 bg-blue-100 rounded-lg">
+                        <i class="ri-code-s-slash-line text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">C#</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-blue-600 h-2 rounded-full" style="--progress: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-xl shadow-md text-center fade-in-up">
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 bg-purple-100 rounded-lg">
+                        <i class="ri-window-line text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">ASP.NET</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-purple-600 h-2 rounded-full" style="--progress: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-xl shadow-md text-center fade-in-up">
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 bg-green-100 rounded-lg">
+                        <i class="ri-database-2-line text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">SQL Server</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-green-600 h-2 rounded-full" style="--progress: 80%"></div>
+                    </div>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-xl shadow-md text-center fade-in-up">
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 bg-yellow-100 rounded-lg">
+                        <i class="ri-javascript-line text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">JavaScript</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-yellow-600 h-2 rounded-full" style="--progress: 75%"></div>
+                    </div>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-xl shadow-md text-center fade-in-up">
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 bg-red-100 rounded-lg">
+                        <i class="ri-html5-line text-red-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">HTML5</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-red-600 h-2 rounded-full" style="--progress: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-xl shadow-md text-center fade-in-up">
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 bg-blue-100 rounded-lg">
+                        <i class="ri-css3-line text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">CSS3</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-blue-600 h-2 rounded-full" style="--progress: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-xl shadow-md text-center fade-in-up">
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 bg-indigo-100 rounded-lg">
+                        <i class="ri-bootstrap-line text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Bootstrap</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-indigo-600 h-2 rounded-full" style="--progress: 80%"></div>
+                    </div>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-xl shadow-md text-center fade-in-up">
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 bg-green-100 rounded-lg">
+                        <i class="ri-leaf-line text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Django</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-green-600 h-2 rounded-full" style="--progress: 70%"></div>
+                    </div>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-xl shadow-md text-center fade-in-up">
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 bg-blue-100 rounded-lg">
+                        <i class="ri-file-code-line text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Python</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-blue-600 h-2 rounded-full" style="--progress: 75%"></div>
+                    </div>
+                </div>
+                <div class="skill-card bg-white p-6 rounded-xl shadow-md text-center fade-in-up">
+                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 bg-orange-100 rounded-lg">
+                        <i class="ri-cup-line text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-2">Java</h3>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-orange-600 h-2 rounded-full" style="--progress: 65%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 fade-in-up">Featured Projects</h2>
+                <div class="w-24 h-1 bg-primary mx-auto fade-in-up"></div>
+                <p class="text-gray-600 mt-6 max-w-2xl mx-auto fade-in-up">Showcasing innovative solutions that demonstrate my expertise in .NET development and full-stack technologies.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden fade-in-up">
+                    <div class="relative h-64 project-image" style="background-image: url('https://readdy.ai/api/search-image?query=modern%20fingerprint%20biometric%20authentication%20system%20with%20ATM%20interface%2C%20sleek%20technology%20design%2C%20blue%20and%20white%20color%20scheme%2C%20professional%20banking%20security%20technology%2C%20clean%20minimalist%20background&width=600&height=400&seq=fp001&orientation=landscape'); background-size: cover; background-position: center;">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end">
+                            <div class="p-6 text-white">
+                                <h3 class="text-xl font-semibold mb-2">Fingerprint Based ATM System</h3>
+                                <p class="text-sm opacity-90 mb-4">Advanced biometric authentication system for secure ATM transactions using fingerprint recognition technology.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs">.NET</span>
+                                    <span class="bg-purple-600 text-white px-2 py-1 rounded text-xs">C#</span>
+                                    <span class="bg-green-600 text-white px-2 py-1 rounded text-xs">SQL Server</span>
+                                    <span class="bg-orange-600 text-white px-2 py-1 rounded text-xs">Biometric SDK</span>
+                                </div>
+                                <button class="view-project-details bg-primary text-white px-4 py-2 !rounded-button text-sm hover:bg-primary/90 transition-colors whitespace-nowrap" data-project="atm">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card bg-white rounded-xl shadow-lg overflow-hidden fade-in-up">
+                    <div class="relative h-64 project-image" style="background-image: url('https://readdy.ai/api/search-image?query=modern%20PC%20computer%20customization%20website%20interface%2C%20dynamic%20component%20selection%20with%20pricing%20display%2C%20tech%20e-commerce%20platform%2C%20sleek%20web%20design%20with%20computer%20parts%2C%20professional%20technology%20background&width=600&height=400&seq=pc001&orientation=landscape'); background-size: cover; background-position: center;">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end">
+                            <div class="p-6 text-white">
+                                <h3 class="text-xl font-semibold mb-2">PC Customization Platform</h3>
+                                <p class="text-sm opacity-90 mb-4">Dynamic web platform for custom PC building with real-time component selection and pricing calculations.</p>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="bg-green-600 text-white px-2 py-1 rounded text-xs">Django</span>
+                                    <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs">Python</span>
+                                    <span class="bg-yellow-600 text-white px-2 py-1 rounded text-xs">JavaScript</span>
+                                    <span class="bg-red-600 text-white px-2 py-1 rounded text-xs">HTML5</span>
+                                </div>
+                                <button class="view-project-details bg-primary text-white px-4 py-2 !rounded-button text-sm hover:bg-primary/90 transition-colors whitespace-nowrap" data-project="pc">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificate" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 fade-in-up">Certification</h2>
+                <div class="w-24 h-1 bg-primary mx-auto fade-in-up"></div>
+            </div>
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg p-8 fade-in-up">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center mr-6">
+                            <div class="w-8 h-8 flex items-center justify-center">
+                                <i class="ri-award-line text-white text-2xl"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">Introduction to Data Engineering</h3>
+                            <p class="text-gray-600">IBM via Coursera</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6">
+                        Comprehensive certification covering data engineering fundamentals, data pipeline architecture,
+                        and modern data processing technologies including ETL processes and data warehousing concepts.
+                    </p>
+                    <a href="https://www.coursera.org/account/accomplishments/verify/GAQ3YGH8FHTQ" target="_blank" class="inline-flex items-center text-primary hover:text-primary/80 font-medium transition-colors">
+                        <span>View Verification</span>
+                        <div class="w-4 h-4 flex items-center justify-center ml-2">
+                            <i class="ri-external-link-line"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4 fade-in-up">Let's Work Together <span class="wave-hand">👋</span></h2>
+                <div class="w-24 h-1 bg-primary mx-auto fade-in-up"></div>
+                <p class="text-gray-600 mt-6 max-w-2xl mx-auto fade-in-up">
+                    Ready to bring your ideas to life? Let's discuss how we can create something amazing together.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in-up">
+                    <form class="space-y-6">
+                        <div class="relative">
+                            <input type="text" id="name" class="peer w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-colors" placeholder=" " required>
+                            <label for="name" class="absolute left-4 -top-2.5 bg-white px-2 text-sm text-gray-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-primary transition-all">
+                                Full Name
+                            </label>
+                        </div>
+                        <div class="relative">
+                            <input type="email" id="email" class="peer w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-colors" placeholder=" " required>
+                            <label for="email" class="absolute left-4 -top-2.5 bg-white px-2 text-sm text-gray-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-primary transition-all">
+                                Email Address
+                            </label>
+                        </div>
+                        <div class="relative">
+                            <textarea id="message" rows="5" class="peer w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-colors resize-none" placeholder=" " required></textarea>
+                            <label for="message" class="absolute left-4 -top-2.5 bg-white px-2 text-sm text-gray-600 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-sm peer-focus:text-primary transition-all">
+                                Your Message
+                            </label>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white py-3 px-6 !rounded-button font-semibold hover:bg-primary/90 transition-colors whitespace-nowrap flex items-center justify-center gap-2">
+                            <i class="ri-send-plane-line"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                <div class="fade-in-up">
+                    <div class="space-y-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-phone-line text-primary text-xl"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Phone</h3>
+                                <p class="text-gray-600">+91 9526033348</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-mail-line text-primary text-xl"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Email</h3>
+                                <p class="text-gray-600">kvdevika903@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
+                                <div class="w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-linkedin-line text-primary text-xl"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">LinkedIn</h3>
+                                <p class="text-gray-600">www.linkedin.com/in/devika-kv-64413a227</p>
+                            </div>
+                        </div>
+                        <div class="pt-8">
+                            <h3 class="font-semibold text-gray-900 mb-4">Follow Me</h3>
+                            <div class="flex space-x-4">
+                                <a href="https://github.com/de229ka" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <div class="w-5 h-5 flex items-center justify-center">
+                                        <i class="ri-github-line"></i>
+                                    </div>
+                                </a>
+                                <a href="www.linkedin.com/in/devika-kv-64413a227" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <div class="w-5 h-5 flex items-center justify-center">
+                                        <i class="ri-linkedin-line"></i>
+                                    </div>
+                                </a>
+                                <!--<a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <div class="w-5 h-5 flex items-center justify-center">
+                                        <i class="ri-twitter-line"></i>
+                                    </div>
+                                </a>-->
+                                <!--<a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                                    <div class="w-5 h-5 flex items-center justify-center">
+                                        <i class="ri-instagram-line"></i>
+                                    </div>
+                                </a>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-4">Devika</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        “Crafting modern, scalable applications with passion and precision.”
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                        <li><a href="#skills" class="text-gray-400 hover:text-white transition-colors">Skills</a></li>
+                        <li><a href="#projects" class="text-gray-400 hover:text-white transition-colors">Projects</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="https://github.com/de229ka" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+                            <div class="w-5 h-5 flex items-center justify-center">
+                                <i class="ri-github-line"></i>
+                            </div>
+                        </a>
+                        <a href="www.linkedin.com/in/devika-kv-64413a227" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+                            <div class="w-5 h-5 flex items-center justify-center">
+                                <i class="ri-linkedin-line"></i>
+                            </div>
+                        </a>
+                        <!--<a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition-colors">
+                            <div class="w-5 h-5 flex items-center justify-center">
+                                <i class="ri-twitter-line"></i>
+                            </div>
+                        </a>-->
+                    </div>
+                    <p class="text-gray-400 text-sm">kvdevika903@gmail.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2025 Devika K V. All rights reserved.</p>
+                <button id="back-to-top" class="mt-4 md:mt-0 bg-primary hover:bg-primary/90 text-white p-3 rounded-full transition-colors">
+                    <div class="w-5 h-5 flex items-center justify-center">
+                        <i class="ri-arrow-up-line"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script id="mobile-menu-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = mobileMenuToggle.querySelector('i');
+            let isOpen = false;
+
+            mobileMenuToggle.addEventListener('click', function () {
+                isOpen = !isOpen;
+                if (isOpen) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.className = 'ri-close-line';
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.className = 'ri-menu-line';
+                }
+            });
+
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.className = 'ri-menu-line';
+                    isOpen = false;
+                });
+            });
+        });
+    </script>
+
+    <script id="scroll-animations-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        if (entry.target.classList.contains('skill-card')) {
+                            const progressBar = entry.target.querySelector('.progress-bar');
+                            if (progressBar) {
+                                setTimeout(() => {
+                                    progressBar.classList.add('animate');
+                                }, 200);
+                            }
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+    <script id="particles-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const particlesContainer = document.querySelector('.particles');
+
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 4 + 2;
+                const x = Math.random() * window.innerWidth;
+                const duration = Math.random() * 3 + 3;
+
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = x + 'px';
+                particle.style.animationDuration = duration + 's';
+
+                particlesContainer.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, duration * 1000);
+            }
+
+            setInterval(createParticle, 300);
+        });
+    </script>
+
+    <script id="smooth-scroll-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            const backToTop = document.getElementById('back-to-top');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const offsetTop = targetElement.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            backToTop.addEventListener('click', function () {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 300) {
+                    backToTop.style.opacity = '1';
+                    backToTop.style.visibility = 'visible';
+                } else {
+                    backToTop.style.opacity = '0';
+                    backToTop.style.visibility = 'hidden';
+                }
+            });
+        });
+    </script>
+
+    <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-2xl w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="project-modal-title" class="text-2xl font-semibold text-gray-900"></h3>
+                <button id="close-project-modal" class="text-gray-500 hover:text-gray-700">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-close-line text-xl"></i>
+                    </div>
+                </button>
+            </div>
+            <div id="project-modal-content" class="prose max-w-none">
+            </div>
+        </div>
+    </div>
+
+    <script id="modal-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const viewDetailsBtn = document.getElementById('view-details');
+            const detailsModal = document.getElementById('details-modal');
+            const closeModal = document.getElementById('close-modal');
+
+            const projectModal = document.getElementById('project-modal');
+            const projectModalTitle = document.getElementById('project-modal-title');
+            const projectModalContent = document.getElementById('project-modal-content');
+            const closeProjectModal = document.getElementById('close-project-modal');
+            const viewProjectButtons = document.querySelectorAll('.view-project-details');
+
+            viewDetailsBtn.addEventListener('click', () => {
+                detailsModal.classList.remove('hidden');
+                detailsModal.classList.add('flex');
+            });
+
+            closeModal.addEventListener('click', () => {
+                detailsModal.classList.add('hidden');
+                detailsModal.classList.remove('flex');
+            });
+
+            const projectDetails = {
+                atm: {
+                    title: "Fingerprint Based ATM System",
+                    content: `
+                <p>A secure and innovative ATM system that leverages biometric authentication for enhanced security and user convenience.</p>
+                <h4 class="text-lg font-semibold mt-4">Key Features:</h4>
+                <ul class="list-disc pl-5 mt-2">
+                  <li>Biometric fingerprint authentication for secure access</li>
+                  <li>Real-time fingerprint validation and verification</li>
+                  <li>Multi-factor authentication system</li>
+                  <li>Secure transaction processing</li>
+                  <li>User-friendly interface with step-by-step guidance</li>
+                </ul>
+                <h4 class="text-lg font-semibold mt-4">Technical Implementation:</h4>
+                <ul class="list-disc pl-5 mt-2">
+                  <li>Built using .NET Framework and C# for robust backend processing</li>
+                  <li>SQL Server database for secure data storage</li>
+                  <li>Integration with biometric SDK for fingerprint processing</li>
+                  <li>Encrypted data transmission for enhanced security</li>
+                </ul>
+              `
+                },
+                pc: {
+                    title: "PC Customization Platform",
+                    content: `
+                <p>A comprehensive web platform that allows users to build and customize their perfect PC with real-time compatibility checking and pricing.</p>
+                <h4 class="text-lg font-semibold mt-4">Key Features:</h4>
+                <ul class="list-disc pl-5 mt-2">
+                  <li>Dynamic component selection interface</li>
+                  <li>Real-time compatibility checking</li>
+                  <li>Automated price calculation</li>
+                  <li>Performance estimation tools</li>
+                  <li>Save and share custom builds</li>
+                </ul>
+                <h4 class="text-lg font-semibold mt-4">Technical Implementation:</h4>
+                <ul class="list-disc pl-5 mt-2">
+                  <li>Built with Django framework for robust backend</li>
+                  <li>Interactive frontend using JavaScript</li>
+                  <li>Real-time updates using AJAX</li>
+                  <li>Responsive design for all devices</li>
+                </ul>
+              `
+                }
+            };
+
+            viewProjectButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const project = button.dataset.project;
+                    const details = projectDetails[project];
+                    projectModalTitle.textContent = details.title;
+                    projectModalContent.innerHTML = details.content;
+                    projectModal.classList.remove('hidden');
+                    projectModal.classList.add('flex');
+                });
+            });
+
+            closeProjectModal.addEventListener('click', () => {
+                projectModal.classList.add('hidden');
+                projectModal.classList.remove('flex');
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === detailsModal) {
+                    detailsModal.classList.add('hidden');
+                    detailsModal.classList.remove('flex');
+                }
+                if (e.target === projectModal) {
+                    projectModal.classList.add('hidden');
+                    projectModal.classList.remove('flex');
+                }
+            });
+        });
+    </script>
+
+    <script id="typing-animation-script">
+        document.addEventListener('DOMContentLoaded', function () {
+            const typingElement = document.querySelector('.typing-animation');
+            setTimeout(() => {
+                typingElement.style.borderRight = 'none';
+            }, 4000);
+
+            setTimeout(() => {
+                const fadeElements = document.querySelectorAll('.fade-in-up');
+                fadeElements.forEach((el, index) => {
+                    setTimeout(() => {
+                        el.classList.add('visible');
+                    }, index * 200);
+                });
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
